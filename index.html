@@ -11,6 +11,7 @@
   --brass:#C9A84C;        /* Brass accent, used sparingly */
   --brass-deep:#9A7F33;   /* brass for text on paper */
   --green:#2D5A44;        /* For sale: deep green */
+  --red:#A3302A;          /* No longer standing: deep red */
   --stone:#EFEBE3;        /* Warm stone: land */
   --stone-2:#E4DED2;      /* open space */
   --sea:#DCDDD9;          /* ocean and water */
@@ -84,6 +85,9 @@ body.pins-solid .pin.sale .p-block{width:14px;height:16px}
 .pin .p-tri .ring{display:none}
 .pin.sale .p-tri .ring{display:inline;fill:var(--paper);stroke:var(--brass);stroke-width:1}
 .pin.sale{color:var(--green);filter:drop-shadow(0 0 .5px rgba(20,20,20,.35)) drop-shadow(0 1px 1.5px rgba(45,90,68,.35))}
+.pin.lost{color:var(--red);filter:drop-shadow(0 0 .5px rgba(20,20,20,.35)) drop-shadow(0 1px 1.5px rgba(163,48,42,.35))}
+body.pins-triangle .pin.lost .p-tri{width:20px;height:10px}
+body.pins-outline .pin.lost .p-block path{fill:var(--red)}
 .pin.review{background:rgba(201,168,76,.45);box-shadow:0 0 0 4px rgba(201,168,76,.45)}
 .pin-wrap{display:grid;place-items:center;width:28px;height:28px}
 .pin-wrap:focus-visible{outline:2px solid var(--brass);outline-offset:0}
@@ -237,6 +241,7 @@ body.pins-outline .legend .pin .p-block,body.pins-solid .legend .pin .p-block{wi
     <div class="legend" aria-label="Legend">
       <span><i class="pin"><svg class="p-tri" viewBox="0 0 16 8" aria-hidden="true"><path class="ring" d="M-3.86 -1.6H19.86L8 10.26Z"/><path d="M0 0H16L8 8Z"/></svg><svg class="p-block" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0 6 3.4 12 0V14H0Z"/></svg></i>Home</span>
       <span><i class="pin sale"><svg class="p-tri" viewBox="0 0 16 8" aria-hidden="true"><path class="ring" d="M-3.86 -1.6H19.86L8 10.26Z"/><path d="M0 0H16L8 8Z"/></svg><svg class="p-block" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0 6 3.4 12 0V14H0Z"/></svg></i><i class="cl-sale" aria-hidden="true"></i>For sale</span>
+      <span><i class="pin lost"><svg class="p-tri" viewBox="0 0 16 8" aria-hidden="true"><path class="ring" d="M-3.86 -1.6H19.86L8 10.26Z"/><path d="M0 0H16L8 8Z"/></svg><svg class="p-block" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0 6 3.4 12 0V14H0Z"/></svg></i>No longer standing</span>
       <span id="reviewLegend" hidden><i class="pin review"></i>Status under review</span>
     </div>
     <p class="fine">Pins sit near each home, not on it, to respect owners’ privacy. Tap a pin for the architect and details.</p>
@@ -346,7 +351,7 @@ map.addLayer(cluster);
 
 const PIN_SVG='<svg class="p-tri" viewBox="0 0 16 8" aria-hidden="true"><path class="ring" d="M-3.86 -1.6H19.86L8 10.26Z"/><path d="M0 0H16L8 8Z"/></svg><svg class="p-block" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0 6 3.4 12 0V14H0Z"/></svg>';
 function pinIcon(h){
-  const cls=h.forSale?"sale":"";
+  const cls=h.status==="Lost"?"lost":h.forSale?"sale":"";
   const rv=REVIEW&&h.status==="Needs review"?" review":"";
   return L.divIcon({className:"",html:`<span class="pin-wrap"><i class="pin ${cls}${rv}">${PIN_SVG}</i></span>`,iconSize:[28,28]});
 }
@@ -373,6 +378,7 @@ function card(h){
     <div class="actions">
       ${h.status!=="Lost"?'<button class="btn solid" type="button" data-act="notify">Notify me</button>':""}
       ${h.forSale&&listing?`<a class="btn brass" href="${esc(listing)}" target="_top">View listing</a>`:""}
+      ${!h.forSale&&h.status!=="Lost"&&safeUrl(h.propUrl)?`<a class="btn" href="${esc(safeUrl(h.propUrl))}" target="_blank" rel="noopener">See the property</a>`:""}
     </div>
     <div class="foot"><a href="https://missigteam.com" target="_top">Curated by Missig Team</a></div>`;
   const nb=el.querySelector('[data-act="notify"]');
@@ -492,7 +498,7 @@ Promise.all([fetch(CONFIG.dataFile).then(r=>r.text()),fetch(CONFIG.basemapFile).
     L.marker([lat,lon],{pane:"labels",interactive:false,keyboard:false,
       icon:L.divIcon({className:"",iconSize:[0,0],html:`<span class="place-label ${lvl===1?"city":"hood"}${/^(Los Angeles|Pasadena|Santa Monica|Malibu|Beverly Hills|Glendale|Long Beach)$/.test(n)?" major":""}">${esc(n)}</span>`})}).addTo(map);
   });
-  HOMES=parseCSV(csv).map(r=>({id:r.id,house:r.house,architect:r.architect||"Unknown",area:r.area,status:r.status||"Standing",
+  HOMES=parseCSV(csv).map(r=>({id:r.id,propUrl:r.property_url,house:r.house,architect:r.architect||"Unknown",area:r.area,status:r.status||"Standing",
     forSale:yes(r.for_sale),listing:r.listing_url,archPage:r.architect_page_url,year:int(r.year),sqft:int(r.sqft),beds:int(r.beds),baths:int(r.baths),
     units:int(r.units)||1,lat:+r.lat,lon:+r.lon,lostNote:r.lost_note,desig:(r.designation||"").split(";").map(x=>x.trim()).filter(Boolean)})).filter(h=>isFinite(h.lat)&&isFinite(h.lon)&&h.lat);
   if(sale)HOMES.forEach(h=>{if(sale.has(h.id))h.forSale=sale.get(h.id)&&h.status!=="Lost";});
