@@ -340,7 +340,7 @@ const labelPane=map.createPane("labels");labelPane.style.zIndex=450;labelPane.st
 
 /* ---------- Homes ---------- */
 let HOMES=[],markers=new Map(),cardEls=new Map();
-const state={architect:null,saleOnly:false};
+const state={architect:null,archSlug:null,saleOnly:false};
 const cluster=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:46,spiderfyDistanceMultiplier:1.6,
   spiderLegPolylineOptions:{weight:1,color:"#141414",opacity:.35},
   iconCreateFunction(c){const n=c.getChildCount(),s=n<10?30:n<50?36:n<150?42:48;
@@ -420,6 +420,7 @@ function notifyForm(el,h){
 
 function visible(h){
   if(state.architect&&h.architect!==state.architect)return false;
+  if(state.archSlug&&pageSlug(h.archPage)!==state.archSlug)return false;
   if(state.saleOnly&&!h.forSale)return false;
   return true;
 }
@@ -450,11 +451,11 @@ function renderList(){
 }
 function closeList(){dropEl.hidden=true;input.setAttribute("aria-expanded","false");input.removeAttribute("aria-activedescendant");}
 function choose(a){
-  state.architect=a;input.value=a==="Unknown"?"Unknown architect":a;clearBtn.hidden=false;closeList();map.closePopup();apply(true);
+  state.archSlug=null;state.architect=a;input.value=a==="Unknown"?"Unknown architect":a;clearBtn.hidden=false;closeList();map.closePopup();apply(true);
 }
-function clearArch(){state.architect=null;input.value="";clearBtn.hidden=true;closeList();apply(false);}
+function clearArch(){state.architect=null;state.archSlug=null;input.value="";clearBtn.hidden=true;closeList();apply(false);}
 input.addEventListener("focus",renderList);
-input.addEventListener("input",()=>{if(state.architect){state.architect=null;clearBtn.hidden=!input.value;apply(false);}clearBtn.hidden=!input.value;renderList();});
+input.addEventListener("input",()=>{if(state.archSlug){state.archSlug=null;apply(false);}if(state.architect){state.architect=null;clearBtn.hidden=!input.value;apply(false);}clearBtn.hidden=!input.value;renderList();});
 input.addEventListener("keydown",e=>{
   const opts=[...listEl.querySelectorAll("li[data-a]")];
   if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(dropEl.hidden)renderList();
@@ -486,13 +487,24 @@ function linkedHome(){const m=(location.hash+"&"+location.search).match(/[#?&]ho
 function openHome(id){
   const m=markers.get(id);if(!m)return;
   const h=m.options.home;
-  if(!visible(h)){state.architect=null;state.saleOnly=false;input.value="";clearBtn.hidden=true;saleBtn.setAttribute("aria-pressed","false");apply(false);}
+  if(!visible(h)){state.architect=null;state.archSlug=null;state.saleOnly=false;input.value="";clearBtn.hidden=true;saleBtn.setAttribute("aria-pressed","false");apply(false);}
   map.closePopup();
   const show=()=>cluster.zoomToShowLayer(m,()=>{if(!m.isPopupOpen())m.openPopup();});
   map.once("moveend",()=>setTimeout(()=>{show();setTimeout(()=>{if(!m.isPopupOpen())show();},900);},250));
   map.setView([h.lat,h.lon],map.getMaxZoom(),{animate:false});
 }
-window.addEventListener("hashchange",()=>{const id=linkedHome();if(id&&markers.size)openHome(id);});
+window.addEventListener("hashchange",()=>{const id=linkedHome();if(id&&markers.size)openHome(id);else{const a=linkedArch();if(a&&markers.size)openArch(a);}});
+
+/* ---------- Show one architect's homes from a link: add #architect=richard-neutra (or ?architect=...) ----------
+   The value is the last part of the architect's page address, so every name variant in the data is included. */
+function pageSlug(u){const m=(u||"").match(/\/architects\/([a-z0-9-]+)\/?$/i);return m?m[1].toLowerCase():"";}
+function linkedArch(){const m=(location.hash+"&"+location.search).match(/[#?&]architect=([a-z0-9-]+)/i);return m?m[1].toLowerCase():null;}
+function openArch(slug){
+  const names=new Map();HOMES.forEach(h=>{if(pageSlug(h.archPage)===slug)names.set(h.architect,(names.get(h.architect)||0)+1);});
+  if(!names.size)return;
+  const label=[...names.entries()].sort((a,b)=>b[1]-a[1])[0][0];
+  state.architect=null;state.archSlug=slug;input.value=label;clearBtn.hidden=false;closeList();map.closePopup();apply(true);
+}
 
 /* ---------- Load ---------- */
 /* For-sale flags from the Sheet, if set. Any failure quietly falls back to the data file's own flags. */
@@ -526,6 +538,6 @@ Promise.all([fetch(CONFIG.dataFile).then(r=>r.text()),fetch(CONFIG.basemapFile).
   if(!forSale){saleBtn.disabled=true;saleBtn.title="No homes are marked for sale right now";}
   buildArch();apply(false);zoomClass();
   document.getElementById("loading").remove();
-  const linked=linkedHome();if(linked)openHome(linked);
+  const linked=linkedHome();if(linked)openHome(linked);else{const la=linkedArch();if(la)openArch(la);}
 }).catch(()=>{document.getElementById("loading").textContent="The map data didn’t load. Please refresh the page.";});
 </script>
