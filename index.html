@@ -481,6 +481,19 @@ function setPins(s){["triangle","outline","solid"].forEach(k=>document.body.clas
 setPins(pinFromHash||CONFIG.pinStyle);
 if(CONFIG.showPinPicker){const pk=document.getElementById("picker");pk.hidden=false;pk.addEventListener("click",e=>{const b=e.target.closest("[data-pin]");if(b)setPins(b.dataset.pin);});}
 
+/* ---------- Open one home from a link: add #home=h615 (or ?home=h615) to the map address ---------- */
+function linkedHome(){const m=(location.hash+"&"+location.search).match(/[#?&]home=(h\d+)/i);return m?m[1].toLowerCase():null;}
+function openHome(id){
+  const m=markers.get(id);if(!m)return;
+  const h=m.options.home;
+  if(!visible(h)){state.architect=null;state.saleOnly=false;input.value="";clearBtn.hidden=true;saleBtn.setAttribute("aria-pressed","false");apply(false);}
+  map.closePopup();
+  const show=()=>cluster.zoomToShowLayer(m,()=>{if(!m.isPopupOpen())m.openPopup();});
+  map.once("moveend",()=>setTimeout(()=>{show();setTimeout(()=>{if(!m.isPopupOpen())show();},900);},250));
+  map.setView([h.lat,h.lon],map.getMaxZoom(),{animate:false});
+}
+window.addEventListener("hashchange",()=>{const id=linkedHome();if(id&&markers.size)openHome(id);});
+
 /* ---------- Load ---------- */
 /* For-sale flags from the Sheet, if set. Any failure quietly falls back to the data file's own flags. */
 function loadSaleSheet(){
@@ -513,5 +526,6 @@ Promise.all([fetch(CONFIG.dataFile).then(r=>r.text()),fetch(CONFIG.basemapFile).
   if(!forSale){saleBtn.disabled=true;saleBtn.title="No homes are marked for sale right now";}
   buildArch();apply(false);zoomClass();
   document.getElementById("loading").remove();
+  const linked=linkedHome();if(linked)openHome(linked);
 }).catch(()=>{document.getElementById("loading").textContent="The map data didn’t load. Please refresh the page.";});
 </script>
