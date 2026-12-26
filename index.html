@@ -1,4 +1,4 @@
-<title>Architectural Homes Map</title>
+<title>The LA Architecture Map | Missig Team</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -196,7 +196,9 @@ body.pins-outline .legend .pin .p-block,body.pins-solid .legend .pin .p-block{wi
 .picker button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .picker button:focus-visible{outline:2px solid var(--brass);outline-offset:-2px}
 .fine{font:400 11px/1.45 var(--sans);color:var(--muted);margin:0}
-.wordmark{position:absolute;z-index:1000;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(11px + env(safe-area-inset-bottom,0px));font:300 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);opacity:.38;pointer-events:none;user-select:none}
+.wordmark{position:absolute;z-index:1000;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));color:var(--ink);pointer-events:none;user-select:none;background:rgba(251,250,247,.82);padding:7px 10px 6px}
+.wordmark .t{display:block;font:600 22px/1.05 var(--serif)}
+.wordmark .c{display:block;margin-top:3px;font:400 11px/1.3 var(--sans);color:var(--muted)}
 .attrib{position:absolute;z-index:1000;right:max(10px,env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));font:400 9.5px/1.3 var(--sans);color:var(--muted);background:rgba(251,250,247,.8);padding:3px 6px}
 .zoom{position:absolute;z-index:1000;right:max(16px,env(safe-area-inset-right,0px));top:calc(16px + env(safe-area-inset-top,0px));display:grid;border:1px solid var(--hair);background:var(--paper)}
 .zoom button{appearance:none;width:38px;height:38px;border:0;background:transparent;font:300 20px/1 var(--sans);color:var(--ink);cursor:pointer}
@@ -216,6 +218,10 @@ body.pins-outline .legend .pin .p-block,body.pins-solid .legend .pin .p-block{wi
   .picker .lbl{display:none}
   .zoom{top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px))}
   .body{max-height:50vh;overflow:auto}
+  .wordmark{left:max(10px,env(safe-area-inset-left,0px));padding:6px 8px 5px}
+  .wordmark .t{font-size:18px}
+  .wordmark .rr{display:none}
+  .attrib{max-width:140px}
   #list{max-height:40vh}
 }
 </style>
@@ -224,7 +230,7 @@ body.pins-outline .legend .pin .p-block,body.pins-solid .legend .pin .p-block{wi
 <div class="loading" id="loading">Drawing the map…</div>
 
 <section class="panel collapsed" id="panel" aria-label="Find a home">
-  <h1 class="sr">Missig Team: Architectural Homes of Los Angeles</h1>
+  <h1 class="sr">The LA Architecture Map by Missig Team</h1>
   <div class="bar">
     <span class="ico" aria-hidden="true"><svg viewBox="0 0 20 24"><path d="M0 0H20L10 10Z"/><path d="M5 15 10 17.4 15 15V24H5Z"/></svg></span>
     <div class="search">
@@ -252,7 +258,7 @@ body.pins-outline .legend .pin .p-block,body.pins-solid .legend .pin .p-block{wi
 
 <div class="zoom" aria-label="Zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div>
 <div class="picker" id="picker" role="group" aria-label="Pin style (preview only)" hidden style="display:none"><span class="lbl">Pin style</span><button type="button" data-pin="triangle">Triangle</button><button type="button" data-pin="outline">Outline</button><button type="button" data-pin="solid">Solid</button></div>
-<div class="wordmark" aria-hidden="true">Missig Team</div>
+<div class="wordmark"><span class="t">The LA Architecture Map</span><span class="c">© 2026 Missig Team.<span class="rr"> All rights reserved.</span></span></div>
 <div class="attrib">Map data © OpenStreetMap contributors, Overture Maps Foundation</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>

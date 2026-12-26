@@ -1,0 +1,9 @@
+Copyright (c) 2026 Missig Team. All rights reserved.
+
+The LA Architecture Map, including its code, design, data, selection and
+arrangement of homes, descriptions, drawings and images, is the property of
+Missig Team. No part of it may be copied, reproduced, modified, distributed
+or republished without written permission from Missig Team.
+
+Map data (c) OpenStreetMap contributors and Overture Maps Foundation, used
+under their own licenses.
