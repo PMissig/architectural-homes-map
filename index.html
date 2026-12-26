@@ -104,6 +104,8 @@ body.pins-outline .pin.lost .p-block path{fill:var(--red)}
 
 /* ---------- Popup ---------- */
 .card{width:min(300px,calc(100vw - 72px));padding:24px 24px 18px;display:grid;gap:14px}
+.card .art{height:120px;margin:-4px 0 2px;display:flex;align-items:flex-end;justify-content:center}
+.card .art img{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
 .card .badge{justify-self:start;font:700 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--paper);background:var(--green);padding:6px 8px}
 .card h3{margin:0;padding-right:22px;font:600 25px/1.08 var(--serif);text-wrap:balance}
 .card .by{font:700 10.5px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
@@ -366,7 +368,9 @@ function card(h){
   if(h.units>1)specs.push(["Residences",String(h.units)]);
   else if(h.status!=="Lost"){ if(h.sqft)specs.push(["Sq ft",fmt(h.sqft)]); if(h.beds)specs.push(["Beds",String(h.beds)]); if(h.baths)specs.push(["Baths",String(h.baths)]); }
   const listing=safeUrl(h.listing);
+  const art=/^drawings\/[a-z0-9_-]+\.(webp|png)$/i.test(h.drawing||"")?h.drawing:"";
   el.innerHTML=`
+    ${art?`<div class="art"><img src="${esc(art)}" alt="Line drawing of ${esc(h.house)}" decoding="async"></div>`:""}
     ${h.forSale?'<span class="badge">For sale</span>':""}
     <h3>${esc(h.house)}</h3>
     <div class="by">${by}</div>
@@ -382,6 +386,8 @@ function card(h){
     </div>
     <div class="foot"><a href="https://missigteam.com" target="_top">Curated by Missig Team</a></div>`;
   const nb=el.querySelector('[data-act="notify"]');
+  const ai=el.querySelector(".art img");
+  if(ai)ai.onerror=()=>ai.parentNode.remove(); // a missing file leaves the card as it was
   if(nb)nb.onclick=e=>{e.preventDefault();e.stopPropagation();setTimeout(()=>notifyForm(el,h),0);}; // swap after the click finishes so the popup doesn't treat it as a map click
   return el;
 }
@@ -525,7 +531,7 @@ Promise.all([fetch(CONFIG.dataFile).then(r=>r.text()),fetch(CONFIG.basemapFile).
   });
   HOMES=parseCSV(csv).map(r=>({id:r.id,propUrl:r.property_url,house:r.house,architect:r.architect||"Unknown",area:r.area,status:r.status||"Standing",
     forSale:yes(r.for_sale),listing:r.listing_url,archPage:r.architect_page_url,year:int(r.year),sqft:int(r.sqft),beds:int(r.beds),baths:int(r.baths),
-    units:int(r.units)||1,lat:+r.lat,lon:+r.lon,lostNote:r.lost_note,desig:(r.designation||"").split(";").map(x=>x.trim()).filter(Boolean)})).filter(h=>isFinite(h.lat)&&isFinite(h.lon)&&h.lat);
+    units:int(r.units)||1,lat:+r.lat,lon:+r.lon,lostNote:r.lost_note,drawing:(r.drawing||"").trim(),desig:(r.designation||"").split(";").map(x=>x.trim()).filter(Boolean)})).filter(h=>isFinite(h.lat)&&isFinite(h.lon)&&h.lat);
   if(sale)HOMES.forEach(h=>{if(sale.has(h.id))h.forSale=sale.get(h.id)&&h.status!=="Lost";});
   HOMES.forEach(h=>{
     const m=L.marker([h.lat,h.lon],{icon:pinIcon(h),home:h,title:h.house,alt:h.house,riseOnHover:true,zIndexOffset:h.forSale?1000:0});
