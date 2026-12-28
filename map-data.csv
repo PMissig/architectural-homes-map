@@ -320,14 +320,14 @@ h321,Chambers/Folonis House,Michael W. Folonis and Associates,Santa Monica,Stand
 h322,Beverly House,Michael W. Folonis and Associates,Santa Monica,Standing,,,,,,1922,2160,3,3,1,34.0056,-118.4779,,
 h323,Villa de Malaga Apartments,Miguel Angelo Flores and Associates,West Hollywood,Standing,,,,,,1922,6700,14,21,1,34.0928,-118.3679,,
 h324,Snipper House,Miguel Angelo Flores and Associates,Venice,Standing,,,,,,1987,4028,3,4,1,33.9834,-118.4701,,
-h325,Ulm House,Milton Black,Los Feliz,Standing,,,,,,1937,2309,3,3,1,34.1166,-118.2817,,
+h325,Ulm House,Milton J. Black,Los Feliz,Standing,,,,,https://www.missigteam.com/architects/milton-j-black,1937,2309,3,3,1,34.1166,-118.2817,,
 h326,Goss House,Milton H. Caughey,Westgate Heights,Standing,,,,,,1950,2070,4,3,1,34.0694,-118.4744,,
-h327,Cernitz House,Milton J. Black,Pacific Palisades,Needs review,,,,,,2000,8167,6,9,1,34.0371,-118.5111,,
-h328,Westwood-Ambassador Apartments,Milton J. Black,Holmby Hills,Standing,,,,,,,4482,,,1,34.0666,-118.432,,
-h329,"Apartment Building, 1938",Milton J. Black and R. Borman,Miracle Mile,Standing,,,,,,1938,6142,5,8,1,34.0663,-118.3465,,
+h327,Cernitz House,Milton J. Black,Pacific Palisades,Needs review,,,,,https://www.missigteam.com/architects/milton-j-black,2000,8167,6,9,1,34.0371,-118.5111,,
+h328,Westwood-Ambassador Apartments,Milton J. Black,Holmby Hills,Standing,,,,,https://www.missigteam.com/architects/milton-j-black,,4482,,,1,34.0666,-118.432,,
+h329,"Apartment Building, 1938",Milton J. Black and R. Borman,Miracle Mile,Standing,,,,,https://www.missigteam.com/architects/milton-j-black,1938,6142,5,8,1,34.0663,-118.3465,,
 h330,Weaver House,Milwaukee Building Company,Santa Monica,Standing,,National Register of Historic Places No. 89002114; Santa Monica Landmark No. 20,,,,1912,4118,6,4,1,34.0263,-118.5148,,
 h331,Rodes House,"Moore, Ruble, and Yudell",Brentwood,Standing,,,,,https://www.missigteam.com/architects/charles-w-moore,1980,2160,4,4,1,34.0823,-118.4939,,drawings/h331.webp
-h332,Toberman Storage Warehouse,"Morgan, Walls, and Clements",Hollywood,Standing,,,,,,1926,163947,,,1,34.0884,-118.3406,,
+h332,Toberman Storage Warehouse,"Morgan, Walls, and Clements",Hollywood,Standing,,,,,https://www.missigteam.com/architects/stiles-o-clements,1926,163947,,,1,34.0884,-118.3406,,
 h333,Morgenstern Warehouse,Moss and Stafford,Downtown,Standing,,,,,https://www.missigteam.com/architects/eric-owen-moss,1979,12726,,,1,34.0395,-118.2584,,
 h334,Tramonto Drive House,Unknown,Pacific Palisades,Lost,Lost in the January 2025 Palisades Fire,,,,,1951,2795,5,5,1,34.0409,-118.5566,,
 h335,Kelton-Missouri Townhouses,Mutlow-Dimster Partnership,Tehrangeles,Standing,,,,,,1980,1777,3,2,1,34.0483,-118.4349,,
@@ -525,9 +525,9 @@ h526,Three Houses,Tom Roberts,Beverly Hills,Standing,,,,,,1979,2632,2,3,1,34.116
 h527,Three Houses,Tom Roberts,Beverly Hills,Standing,,,,,,1979,2760,2,3,1,34.1175,-118.4046,,
 h528,Apartment House,Tom Roberts,Tarzana,Standing,,,,,,1978,12385,26,20,1,34.1851,-118.5345,,
 h529,Condominium Town Houses,Tossman/Day,Santa Monica,Standing,,,,,,1980,,,,4,34.0127,-118.4788,,
-h530,Robert Williams House,Train and Williams,Los Angeles,Needs review,,LA Historic-Cultural Monument No. 411,,,,1961,12710,,4,1,34.1224,-118.1739,,
-h531,Two Houses,Train and Williams,Pasadena,Standing,,,,,,1912,3720,5,4,1,34.1517,-118.1668,,
-h532,Two Houses,Train and Williams,Pasadena,Standing,,,,,,1917,4083,7,4,1,34.1508,-118.1668,,
+h530,Robert Williams House,Train and Williams,Los Angeles,Needs review,,LA Historic-Cultural Monument No. 411,,,https://www.missigteam.com/architects/train-and-williams,1905,12710,,4,1,34.1224,-118.1739,,
+h531,Two Houses,Train and Williams,Pasadena,Standing,,,,,https://www.missigteam.com/architects/train-and-williams,1912,3720,5,4,1,34.1517,-118.1668,,
+h532,Two Houses,Train and Williams,Pasadena,Standing,,,,,https://www.missigteam.com/architects/train-and-williams,1917,4083,7,4,1,34.1508,-118.1668,,
 h533,Park House,Unknown,Glendora,Standing,,,,,,1903,,,,6,34.1367,-117.8687,,
 h534,"House, circa 1897",Unknown,Pomona,Needs review,,,,,,1952,1101,3,1,1,34.0684,-117.7172,,
 h535,McLean House,Unknown,Pasadena,Standing,,,,,,1925,2205,5,2,1,34.1773,-118.1232,,
@@ -619,7 +619,7 @@ h623,Spanner Residence,Rex Lotery,Woodland Hills,Standing,,,,,https://www.missig
 h624,13566 Contour Drive,William Mellenthin,Sherman Oaks,Standing,,,,,https://www.missigteam.com/architects/william-mellenthin,1955,,3,2,1,34.1425,-118.4284,,
 h625,Hollywood Riviera,Edward Fickett,West Hollywood,Standing,,,,,https://www.missigteam.com/architects/edward-fickett,1954,,,,,34.0960,-118.3626,https://philmissig.com/west-hollywood-hollywood-riviera,drawings/h625.webp
 h626,Walter Daniels Duplex,Walter Daniels,Silver Lake,Standing,,LA Historic-Cultural Monument,,,,1936,,,,2,34.0867,-118.2778,https://philmissig.com/silver-lake-walter-daniels-duplex,
-h627,1544 12th Street Live-Work Lofts,Pugh + Scarpa,Santa Monica,Standing,,,,,,2002,,,,12,34.0201,-118.4853,https://philmissig.com/santa-monica-live-work-loft-pugh-scarpa,
+h627,1544 12th Street Live-Work Lofts,Pugh + Scarpa,Santa Monica,Standing,,,,,https://www.missigteam.com/architects/pugh-scarpa,2002,,,,12,34.0201,-118.4853,https://philmissig.com/santa-monica-live-work-loft-pugh-scarpa,
 h628,Squire House,Pierre Koenig,La Cañada Flintridge,Standing,,,,,https://www.missigteam.com/architects/pierre-koenig,1953,,,,1,34.2255,-118.2151,,drawings/h628.webp
 h629,Wallace Beery House,William Kesling,Hollywood,Standing,,LA Historic-Cultural Monument No. 1172,,,https://www.missigteam.com/architects/william-kesling,1936,,,,1,34.0879,-118.3512,,drawings/h629.webp
 h630,Jacobson House,Edward Fickett,Los Feliz,Standing,,LA Historic-Cultural Monument No. 674,,,https://www.missigteam.com/architects/edward-fickett,1966,,,,1,34.1150,-118.2875,,
@@ -683,3 +683,9 @@ h687,Entenza House (Case Study House No. 9),Charles Eames and Eero Saarinen,Paci
 h688,John F. and Bertha R. Miller House,Gable and Wyant,Los Feliz,Standing,,LA Historic-Cultural Monument No. 1190,,,https://www.missigteam.com/architects/gable-and-wyant,1922,2519,3,2,1,34.1098,-118.3009,,drawings/h688.webp
 h689,Remsen Residence,A. Godfrey Bailey,Hollywood,Standing,,,,,https://www.missigteam.com/architects/a-godfrey-bailey,1937,2593,3,4,1,34.1131,-118.3257,https://philmissig.com/6331-quebec,drawings/h689.webp
 h690,3391 Ledgewood Drive,Jay Vanos,Beachwood Canyon,Standing,,,,,https://www.missigteam.com/architects/jay-vanos,1990,2490,4,3,1,34.1299,-118.3212,https://philmissig.com/beachwood-modernist-archictectural,drawings/h690.webp
+h691,Tuxedo Terrace House,Milton J. Black,Hollywood Hills,Standing,,,,,https://www.missigteam.com/architects/milton-j-black,1938,1430,2,1,1,34.1150,-118.3167,,
+h692,Haynes Street House,Gilbert Leong,Winnetka,Standing,,,,,https://www.missigteam.com/architects/gilbert-leong,1955,1388,4,,1,34.1891,-118.5834,,
+h693,Saeta House,Winchton L. Risley,Silver Lake,Standing,,,,,https://www.missigteam.com/architects/winchton-risley,1932,,,,1,34.0993,-118.2553,,
+h694,Mariposa Avenue Duplex,Train and Williams,Los Feliz,Standing,,,,,https://www.missigteam.com/architects/train-and-williams,1922,,5,4,2,34.1058,-118.2994,,
+h695,Medlow Avenue House,Nyberg and Bissner,Eagle Rock,Standing,,,,,https://www.missigteam.com/architects/nyberg-and-bissner,1959,1370,3,,1,34.1304,-118.2226,,
+h696,Ranchito Avenue House,Edward Fickett,Van Nuys,Standing,,,,,https://www.missigteam.com/architects/edward-fickett,1950,936,3,1,1,34.1918,-118.4355,,
