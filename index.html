@@ -249,6 +249,10 @@ body.pins-triangle .keybar .sale-ic .pin.sale .p-tri{width:11px;height:5.5px}
   .keybar .long{display:none}
 }
 @media (min-width:641px){.keybar .short{display:none}}
+/* Find Your Architect link (Dec 31): its own line under the key; the key ignores taps, so the link turns them back on. */
+.keybar .fya{flex-basis:100%;justify-content:center;pointer-events:auto;color:#59544B;text-decoration:none}
+.keybar .fya u{color:var(--ink);text-underline-offset:2px}
+.keybar .fya:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 </style>
 
 <div id="map" class="z-far" role="region" aria-label="Map of architecturally significant homes"></div>
@@ -261,6 +265,7 @@ body.pins-triangle .keybar .sale-ic .pin.sale .p-tri{width:11px;height:5.5px}
   <span class="k"><span class="ic cl-ic"><span class="cl">12</span></span><span class="long">Group of homes, tap to zoom</span><span class="short">Group</span></span>
   <span class="k" id="reviewLegend" hidden><span class="ic"><i class="pin review"></i></span>Status under review</span>
   <span class="k hint">Tap a pin to <b>meet the architect</b></span>
+  <a class="k fya" href="https://www.missigteam.com/find-your-architect" target="_top">Don't see your house?&nbsp;<u>Find your architect.</u></a>
 </div>
 
 <section class="panel collapsed" id="panel" aria-label="Find a home">
